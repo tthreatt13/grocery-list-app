@@ -12,7 +12,6 @@ from models.household_member import HouseholdMember
 from models.pantry_item import PantryItem
 from schemas.pantry import PantryItemCreate, PantryItemUpdate, PantryItemResponse
 
-
 router = APIRouter(prefix="/api/pantry", tags=["pantry"])
 
 
