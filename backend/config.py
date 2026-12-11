@@ -2,7 +2,7 @@
 
 import os
 
-from pydantic import model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +17,20 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = "sqlite:///./grocery_app.db"
+
+    @field_validator("database_url")
+    @classmethod
+    def use_psycopg2_driver(cls, value: str) -> str:
+        """Pin Postgres URLs to the psycopg2 driver that requirements.txt installs.
+
+        SQLAlchemy 2.1 made psycopg (v3) the default driver for a bare
+        postgresql:// URL, which is what Railway provides. Without an explicit
+        driver the app and Alembic fail with "No module named 'psycopg'".
+        """
+        for prefix in ("postgres://", "postgresql://"):
+            if value.startswith(prefix):
+                return "postgresql+psycopg2://" + value[len(prefix) :]
+        return value
 
     # Clerk Authentication
     clerk_secret_key: str = ""
