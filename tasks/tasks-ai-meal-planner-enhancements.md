@@ -75,7 +75,7 @@
 
 - Run `flake8 . --exclude=alembic/versions --select=E9,F63,F7,F82 --count --show-source --statistics` from `backend/` directory
 - Run `black --exclude="/(alembic/versions|venv)/" .` from `backend/` directory
-- **IMPORTANT:** Use Black version 23.11.0 (as specified in `backend/requirements.txt`) to match CI
+- **IMPORTANT:** Use Black version 26.12.0 (as specified in `backend/requirements.txt`) to match CI
 
 ## Instructions for Completing Tasks
 
